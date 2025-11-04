@@ -1,0 +1,277 @@
+/* Basic page setup */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f3e7e9, #e3eeff); /* Softer gradient */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+    overflow-x: hidden;
+    transition: background 1s ease-in-out; /* Smooth background transition */
+}
+
+/* The card container */
+.birthday-card {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    padding: 2.5rem;
+    max-width: 650px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInSlideUp 1.2s ease-out 0.5s forwards;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-y: auto; /* Allow scrolling within the card */
+    max-height: 90vh; /* Limit height for scroll */
+}
+
+/* Hidden utility class */
+.hidden {
+    display: none !important;
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+}
+
+/* Stage container for better transitions */
+.stage {
+    width: 100%;
+    opacity: 1;
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+    transform: translateY(0);
+}
+
+.stage.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.8rem;
+    color: #c9184a;
+    margin: 0 0 1.5rem 0;
+    line-height: 1.2;
+    transition: all 0.5s ease-out;
+}
+h1.hidden {
+    margin-bottom: 0;
+}
+h2 { /* For gallery title */
+    font-family: 'Poppins', sans-serif;
+    font-size: 2rem;
+    color: #d63384;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.intro-text {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+/* Cake Image */
+.cake-image {
+    max-width: 80%;
+    height: auto;
+    margin: 2rem auto;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transition: transform 0.5s ease;
+}
+.cake-image:hover {
+    transform: scale(1.02);
+}
+
+
+/* Action Buttons */
+.action-button {
+    background: #c9184a;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(201, 24, 74, 0.3);
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+}
+
+.action-button:hover {
+    background: #a8153f;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(201, 24, 74, 0.4);
+}
+
+/* Photo Gallery styles */
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* Responsive grid */
+    gap: 15px;
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+    width: 100%;
+    opacity: 0; /* Initially hidden */
+    transform: scale(0.95);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.photo-gallery.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.photo-gallery img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 3px solid #ffdde1; /* Lighter border */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.photo-gallery img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* Message styles */
+.message {
+    font-size: 1.15rem;
+    color: #333;
+    line-height: 1.7;
+    margin-top: 2rem;
+    text-align: left;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease-out 0.5s, transform 1s ease-out 0.5s;
+}
+
+.message.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.from {
+    font-size: 1.05rem;
+    color: #666;
+    font-style: italic;
+    margin-top: 2rem;
+    text-align: right;
+    width: 100%;
+    padding-right: 1rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease-out 1s, transform 1s ease-out 1s;
+}
+
+.from.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* Confetti canvas */
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Keyframe Animations */
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 768px) {
+    .birthday-card {
+        padding: 1.5rem;
+        max-width: 90%;
+    }
+    h1 {
+        font-size: 3rem;
+    }
+    .action-button {
+        padding: 12px 20px;
+        font-size: 1rem;
+    }
+    .photo-gallery {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 10px;
+    }
+    .photo-gallery img {
+        height: 140px;
+    }
+    .message {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+    .photo-gallery {
+        grid-template-columns: 1fr; /* Stack images on very small screens */
+    }
+    .photo-gallery img {
+        height: 200px; /* Taller when stacked */
+    }
+    .cake-image {
+        max-width: 95%;
+    }
+}
+
+/* Find and replace this rule in your style.css */
+.photo-gallery img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 3px solid #ffdde1;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    
+    /* These new lines prepare the image for the hover effect */
+    position: relative;
+    z-index: 1;
+    transition: all 0.25s ease-in-out;
+}
+
+/* Find and replace (or add) this rule in your style.css */
+.photo-gallery img:hover {
+    /* Lifts the image up and makes it slightly bigger */
+    transform: scale(1.05); 
+    
+    /* Adds a crisp white border */
+    border-color: #ffffff; 
+    
+    /* This is the new "glow" effect using your theme color */
+    box-shadow: 0 5px 25px rgba(201, 24, 74, 0.5); 
+    
+    /* This makes sure the hovered photo appears on top of the others */
+    z-index: 10; 
+}
